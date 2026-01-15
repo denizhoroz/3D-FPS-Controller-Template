@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7duhsb5v1mq1"]
+
+[ext_resource type="Texture2D" uid="uid://bdw2j5kejiegc" path="res://assets/textures/grids/Dark/texture_01.png" id="1_6ulkd"]
+[ext_resource type="PackedScene" uid="uid://deqc1n04gsjts" path="res://scenes/player.tscn" id="2_fn2sa"]
+[ext_resource type="PackedScene" uid="uid://biah873aq3lo7" path="res://scenes/test_coffee_mug.tscn" id="3_57l66"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fn2sa"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_57l66"]
+sky_material = SubResource("ProceduralSkyMaterial_fn2sa")
+
+[sub_resource type="Environment" id="Environment_p21b5"]
+background_mode = 2
+sky = SubResource("Sky_57l66")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn2sa"]
+albedo_texture = ExtResource("1_6ulkd")
+
+[node name="TestMap" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p21b5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_fn2sa")
+use_collision = true
+size = Vector3(20, 0.001, 20)
+
+[node name="Player" parent="." instance=ExtResource("2_fn2sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TestCoffeeMug" parent="." instance=ExtResource("3_57l66")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
